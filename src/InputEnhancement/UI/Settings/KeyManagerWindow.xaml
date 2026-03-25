@@ -1,0 +1,113 @@
+﻿<Window x:Class="InputEnhancement.UI.Settings.KeyManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:InputEnhancement.UI.Localization"
+        Title="{Binding Source={x:Static loc:Loc.Instance}, Path=[KeyManagerWindow_Title]}"
+        Width="860" Height="520"
+        Icon="/Assets/pencil.ico"
+        MinWidth="760" MinHeight="440">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[KeyManagerWindow_Credentials]}" Grid.Column="0">
+            <DockPanel Margin="8">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_New]}" Width="80" Click="New_Click"/>
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Delete]}" Width="80" Margin="8,0,0,0" Click="Delete_Click"/>
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Refresh]}" Width="80" Margin="8,0,0,0" Click="Refresh_Click"/>
+                </StackPanel>
+
+                <ListBox x:Name="CredentialList"
+                         SelectionChanged="CredentialList_SelectionChanged"
+                         DisplayMemberPath="DisplayText"/>
+            </DockPanel>
+        </GroupBox>
+
+        <GroupBox Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Editor]}" Grid.Column="2">
+            <Grid Margin="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Name]}" VerticalAlignment="Center"/>
+                <TextBox x:Name="NameTextBox" Grid.Row="0" Grid.Column="1"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[KeyManagerWindow_ProviderOptional]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <ComboBox x:Name="ProviderComboBox" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0"
+                          DisplayMemberPath="DisplayText" SelectedValuePath="Id"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Source]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <ComboBox x:Name="SourceKindComboBox" Grid.Row="2" Grid.Column="1" Margin="0,8,0,0"
+                          SelectionChanged="SourceKindComboBox_SelectionChanged"/>
+
+                <StackPanel x:Name="ApiKeyPanel" Grid.Row="3" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                    <TextBlock Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[KeyManagerWindow_ApiKey]}" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="ApiKeyPasswordBox"/>
+                    <TextBlock x:Name="ApiKeyHintTextBlock"
+                               Margin="0,4,0,0"
+                               Foreground="Gray"
+                               Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[KeyManagerWindow_ApiKeyHint]}"/>
+                </StackPanel>
+
+                <StackPanel x:Name="EnvVarPanel" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                    <TextBlock Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[KeyManagerWindow_EnvVarName]}" Margin="0,0,0,4"/>
+                    <DockPanel>
+                        <TextBox x:Name="EnvVarTextBox" Width="320"/>
+                        <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Validate]}"
+                                Width="90"
+                                Margin="8,0,0,0"
+                                Click="ValidateEnv_Click"/>
+                    </DockPanel>
+                </StackPanel>
+
+                <CheckBox x:Name="EnabledCheckBox"
+                          Grid.Row="5" Grid.ColumnSpan="2"
+                          Margin="0,8,0,0"
+                          Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[General_Enabled]}"
+                          IsChecked="True"/>
+
+                <TextBlock Grid.Row="6" Grid.Column="0"
+                           Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Preview]}"
+                           Margin="0,8,0,0"
+                           VerticalAlignment="Top"/>
+                <TextBlock x:Name="PreviewTextBlock"
+                           Grid.Row="6" Grid.Column="1"
+                           Margin="0,8,0,0"
+                           TextWrapping="Wrap"
+                           Foreground="Gray"/>
+
+                <Border Grid.Row="7" Grid.ColumnSpan="2" Margin="0,12,0,0" Background="#11000000" CornerRadius="6">
+                    <TextBlock x:Name="StatusTextBlock"
+                               Margin="10"
+                               TextWrapping="Wrap"
+                               Foreground="Gray"
+                               Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Ready]}"/>
+                </Border>
+
+                <StackPanel Grid.Row="8" Grid.ColumnSpan="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0,12,0,0">
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_SaveEntry]}" Width="110" Click="Save_Click"/>
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Close]}" Width="90" Margin="8,0,0,0" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>

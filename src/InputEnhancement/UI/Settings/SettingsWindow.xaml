@@ -1,0 +1,1158 @@
+﻿<Window
+    x:Class="InputEnhancement.UI.Settings.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="clr-namespace:InputEnhancement.UI.Localization"
+    Title="{Binding Source={x:Static loc:Loc.Instance}, Path=[Settings_Title]}"
+    Width="850"
+    Height="760"
+    MinWidth="760"
+    MinHeight="640"
+    Icon="/Assets/pencil.ico"
+    WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border
+    Grid.Row="0"
+    Margin="0,0,0,10"
+    Padding="12,10"
+    BorderBrush="#DDD"
+    BorderThickness="1"
+    CornerRadius="6">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="110" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 左侧：设置文件信息 -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock FontWeight="SemiBold"
+                   Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Top_SettingsFile]}" />
+                    <TextBlock Margin="0,2,0,0"
+                   Foreground="Gray"
+                   Text="{Binding SettingsPath}"
+                   TextTrimming="CharacterEllipsis"
+                   ToolTip="{Binding SettingsPath}" />
+                </StackPanel>
+
+                <!-- 中间：总启用 -->
+                <CheckBox Grid.Column="1"
+              VerticalAlignment="Center"
+              Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[General_Enabled]}"
+              IsChecked="{Binding Enabled}"
+              ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[General_Enabled_ToolTip]}" />
+
+                <!-- 中间：开机启动 -->
+                <CheckBox Grid.Column="3"
+              VerticalAlignment="Center"
+              Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[General_StartWithWindows]}"
+              IsChecked="{Binding StartWithWindows}"
+              ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[General_StartWithWindows_ToolTip]}" />
+
+                <!-- 最右：语言 -->
+                <StackPanel Grid.Column="5" Grid.ColumnSpan="3"
+                Orientation="Horizontal"
+                VerticalAlignment="Center">
+                    <TextBlock Margin="0,0,8,0"
+                   VerticalAlignment="Center"
+                   Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[General_Language]}" />
+                    <ComboBox Width="110"
+                  ItemsSource="{Binding LanguageOptions}"
+                  SelectedItem="{Binding Language, Mode=TwoWay}"
+                  VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+
+                <GroupBox
+                    Margin="0,0,0,10"
+                    Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[General_Header]}">
+                    <StackPanel Margin="10">
+
+                        <GroupBox
+                            Margin="0,0,0,10"
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_Header]}">
+                            <DockPanel Margin="10" LastChildFill="False">
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                    <CheckBox
+                                        VerticalAlignment="Center"
+                                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_EnableCompletion]}"
+                                        IsChecked="{Binding EnableCompletionAppWhitelist, Mode=TwoWay}"
+                                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_EnableCompletion_ToolTip]}" />
+
+                                    <CheckBox
+                                        Margin="16,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_EnableCorrection]}"
+                                        IsChecked="{Binding EnableCorrectionAppWhitelist, Mode=TwoWay}"
+                                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_EnableCorrection_ToolTip]}" />
+
+                                    <CheckBox
+                                        Margin="16,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_EnableTranslation]}"
+                                        IsChecked="{Binding EnableTranslationAppWhitelist, Mode=TwoWay}"
+                                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_EnableTranslation_ToolTip]}" />
+                                </StackPanel>
+
+                                <Button
+                                    Width="150"
+                                    Margin="16,0,0,0"
+                                    Click="ManageAppWhitelist_Click"
+                                    Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_Manage]}"
+                                    DockPanel.Dock="Right"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_Manage_ToolTip]}" />
+                            </DockPanel>
+                        </GroupBox>
+
+                        <GroupBox
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_Header]}">
+                            <Grid Margin="10" Grid.IsSharedSizeScope="True">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_Mode]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_Mode_ToolTip]}" />
+                                <StackPanel
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Orientation="Horizontal">
+                                    <ComboBox
+                                        Width="180"
+                                        Margin="0,0,12,0"
+                                        ItemsSource="{Binding FloatingPanelModeOptions}"
+                                        SelectedItem="{Binding FloatingPanelMode, Mode=TwoWay}" />
+                                    <CheckBox
+                                        VerticalAlignment="Center"
+                                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FallbackToFixed]}"
+                                        IsChecked="{Binding FloatingPanelFallbackToFixed, Mode=TwoWay}"
+                                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FallbackToFixed_ToolTip]}" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FixedPosition]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FixedPosition_ToolTip]}" />
+                                <Grid
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniLabel" />
+                                        <ColumnDefinition Width="120" SharedSizeGroup="OverlayMiniInput" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniLabel" />
+                                        <ColumnDefinition Width="120" SharedSizeGroup="OverlayMiniInput" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniTail" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Left]}" />
+                                    <TextBox
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelFixedLeftText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Top]}" />
+                                    <TextBox
+                                        Grid.Column="4"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelFixedTopText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <TextBlock
+                                        Grid.Column="5"
+                                        Margin="8,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Gray"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Px]}" />
+                                </Grid>
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FixedSize]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FixedSize_ToolTip]}" />
+                                <Grid
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniLabel" />
+                                        <ColumnDefinition Width="120" SharedSizeGroup="OverlayMiniInput" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniLabel" />
+                                        <ColumnDefinition Width="120" SharedSizeGroup="OverlayMiniInput" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniTail" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_W]}" />
+                                    <TextBox
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelFixedWidthText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_H]}" />
+                                    <TextBox
+                                        Grid.Column="4"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelFixedHeightText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <CheckBox
+                                        Grid.Column="6"
+                                        VerticalAlignment="Center"
+                                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Enable]}"
+                                        IsChecked="{Binding FloatingPanelFixedSizeEnabled}"
+                                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FixedSize_Enable_ToolTip]}" />
+                                </Grid>
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FollowOffset]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_FollowOffset_ToolTip]}" />
+                                <Grid
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniLabel" />
+                                        <ColumnDefinition Width="120" SharedSizeGroup="OverlayMiniInput" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniLabel" />
+                                        <ColumnDefinition Width="120" SharedSizeGroup="OverlayMiniInput" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniTail" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_X]}" />
+                                    <TextBox
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelOffsetXText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Y]}" />
+                                    <TextBox
+                                        Grid.Column="4"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelOffsetYText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <TextBlock
+                                        Grid.Column="5"
+                                        Margin="8,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Gray"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Px]}" />
+                                </Grid>
+
+                                <TextBlock
+                                    Grid.Row="4"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_MaxSize]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_MaxSize_ToolTip]}" />
+                                <Grid
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniLabel" />
+                                        <ColumnDefinition Width="120" SharedSizeGroup="OverlayMiniInput" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniLabel" />
+                                        <ColumnDefinition Width="120" SharedSizeGroup="OverlayMiniInput" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayMiniTail" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_W]}" />
+                                    <TextBox
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelMaxWidthText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_H]}" />
+                                    <TextBox
+                                        Grid.Column="4"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelMaxHeightText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+                                </Grid>
+
+                                <TextBlock
+                                    Grid.Row="5"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_Style]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_Style_ToolTip]}" />
+                                <Grid
+                                    Grid.Row="5"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayStyleLabel" />
+                                        <ColumnDefinition Width="80" SharedSizeGroup="OverlayStyleInput" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayStyleLabel" />
+                                        <ColumnDefinition Width="80" SharedSizeGroup="OverlayStyleInput" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="OverlayStyleLabel" />
+                                        <ColumnDefinition Width="80" SharedSizeGroup="OverlayStyleInput" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_Font]}" />
+                                    <TextBox
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelFontSizeText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_Corner]}" />
+                                    <TextBox
+                                        Grid.Column="4"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelCornerRadiusText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                    <TextBlock
+                                        Grid.Column="6"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Overlay_Opacity]}" />
+                                    <TextBox
+                                        Grid.Column="7"
+                                        Margin="8,0,0,0"
+                                        Text="{Binding FloatingPanelBackgroundOpacityText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+                                </Grid>
+                            </Grid>
+                        </GroupBox>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox
+                    Margin="0,0,0,10"
+                    Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[BasicFeatures_Header]}">
+                    <StackPanel Margin="10" Grid.IsSharedSizeScope="True">
+
+                        <GroupBox
+                            Margin="0,0,0,10"
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionBasic_Header]}">
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <CheckBox
+                                    Grid.Row="0"
+                                    Grid.ColumnSpan="2"
+                                    VerticalAlignment="Center"
+                                    Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_Enable]}"
+                                    IsChecked="{Binding CompletionEnabled, Mode=TwoWay}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_Enable_ToolTip]}" />
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_IdleThreshold]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_IdleThreshold_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding IdleThresholdMsText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}" />
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_ContextMaxChars]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_ContextMaxChars_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding ContextMaxCharsText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}" />
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_MinCharsToTrigger]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_MinCharsToTrigger_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding ContextMinCharsText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}" />
+
+                                <TextBlock
+                                    Grid.Row="4"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_PasteDelay]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_PasteDelay_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding ClipboardPasteSettleDelayMsText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}" />
+
+                                <TextBlock
+                                    Grid.Row="5"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Keys]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_Keys_ToolTip]}" />
+                                <Grid
+                                    Grid.Row="5"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="BasicPairLabel" />
+                                        <ColumnDefinition Width="150" SharedSizeGroup="BasicPairCombo" />
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="BasicPairLabel" />
+                                        <ColumnDefinition Width="150" SharedSizeGroup="BasicPairCombo" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Accept]}" />
+                                    <ComboBox
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        ItemsSource="{Binding AcceptKeyOptions}"
+                                        SelectedItem="{Binding AcceptKey, Mode=TwoWay}" />
+
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Cancel]}" />
+                                    <ComboBox
+                                        Grid.Column="4"
+                                        Margin="8,0,0,0"
+                                        ItemsSource="{Binding CancelKeyOptions}"
+                                        SelectedItem="{Binding CancelKey, Mode=TwoWay}" />
+                                </Grid>
+
+                                <TextBlock
+                                    Grid.Row="6"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_Insert]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_Insert_ToolTip]}" />
+                                <Grid
+                                    Grid.Row="6"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="BasicPairLabel" />
+                                        <ColumnDefinition Width="150" SharedSizeGroup="BasicPairCombo" />
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="BasicPairLabel" />
+                                        <ColumnDefinition Width="150" SharedSizeGroup="BasicPairCombo" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Mode]}" />
+                                    <ComboBox
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        ItemsSource="{Binding InsertModeOptions}"
+                                        SelectedItem="{Binding InsertMode, Mode=TwoWay}"
+                                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_InsertMode_ToolTip]}" />
+
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_Restore]}" />
+                                    <ComboBox
+                                        Grid.Column="4"
+                                        Margin="8,0,0,0"
+                                        ItemsSource="{Binding ClipboardRestoreModeOptions}"
+                                        SelectedItem="{Binding ClipboardRestoreMode, Mode=TwoWay}"
+                                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Completion_Restore_ToolTip]}" />
+                                </Grid>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[CorrectionBasic_Header]}">
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Grid.ColumnSpan="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <CheckBox
+            Grid.Column="0"
+            VerticalAlignment="Center"
+            Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Correction_Enable]}"
+            IsChecked="{Binding CorrectionEnabled, Mode=TwoWay}"
+            ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Correction_Enable_ToolTip]}" />
+
+                                    <CheckBox
+            Grid.Column="2"
+            VerticalAlignment="Center"
+            Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Correction_SuppressTriggerKey]}"
+            IsChecked="{Binding CorrectionSuppressTriggerKey, Mode=TwoWay}"
+            ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Correction_SuppressTriggerKey_ToolTip]}" />
+                                </Grid>
+
+                                <TextBlock
+        Grid.Row="1"
+        Grid.Column="0"
+        Margin="0,8,0,0"
+        VerticalAlignment="Center"
+        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Keys]}"
+        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Correction_Keys_ToolTip]}" />
+                                <Grid
+        Grid.Row="1"
+        Grid.Column="1"
+        Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="BasicPairLabel" />
+                                        <ColumnDefinition Width="150" SharedSizeGroup="BasicPairCombo" />
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="BasicPairLabel" />
+                                        <ColumnDefinition Width="150" SharedSizeGroup="BasicPairCombo" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+            Grid.Column="0"
+            VerticalAlignment="Center"
+            Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Correction_Trigger]}" />
+                                    <ComboBox
+            Grid.Column="1"
+            Margin="8,0,0,0"
+            ItemsSource="{Binding CorrectionTriggerKeyOptions}"
+            SelectedItem="{Binding CorrectionTriggerKey, Mode=TwoWay}" />
+
+                                    <TextBlock
+            Grid.Column="3"
+            VerticalAlignment="Center"
+            Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Correction_Cycle]}"
+            ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Correction_Cycle_ToolTip]}" />
+                                    <ComboBox
+            Grid.Column="4"
+            Margin="8,0,0,0"
+            ItemsSource="{Binding CorrectionCycleKeyOptions}"
+            SelectedItem="{Binding CorrectionCycleKey, Mode=TwoWay}" />
+                                </Grid>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationBasic_Header]}"
+                            Margin="0,10,0,0">
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Grid.ColumnSpan="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <CheckBox
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Translation_Enable]}"
+                                        IsChecked="{Binding TranslationEnabled, Mode=TwoWay}" />
+
+                                    <CheckBox
+                                        Grid.Column="2"
+                                        VerticalAlignment="Center"
+                                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Translation_SuppressTriggerKey]}"
+                                        IsChecked="{Binding TranslationSuppressTriggerKey, Mode=TwoWay}"
+                                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Translation_SuppressTriggerKey_ToolTip]}" />
+                                </Grid>
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Keys]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Translation_Keys_ToolTip]}" />
+                                <Grid
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="BasicPairLabel" />
+                                        <ColumnDefinition Width="150" SharedSizeGroup="BasicPairCombo" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Translation_Trigger]}" />
+                                    <ComboBox
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        ItemsSource="{Binding TranslationTriggerKeyOptions}"
+                                        SelectedItem="{Binding TranslationTriggerKey, Mode=TwoWay}" />
+                                </Grid>
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Translation_TargetLanguage]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Translation_TargetLanguage_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    IsEditable="True"
+                                    ItemsSource="{Binding TranslationTargetLanguageOptions}"
+                                    Text="{Binding TranslationTargetLanguage, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
+                            </Grid>
+                        </GroupBox>
+
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox
+                    Margin="0,0,0,10"
+                    Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[LLMSettings_Header]}">
+                    <StackPanel Margin="10">
+
+                        <DockPanel Margin="0,0,0,10" LastChildFill="False">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="Gray"
+                                Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[LLM_Management_Description]}" />
+
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button
+                                    MinWidth="150"
+                                    Margin="0,0,10,0"
+                                    Padding="12,4"
+                                    Click="ManageProviders_Click"
+                                    Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[LLM_ManageProviders]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[LLM_ManageProviders_ToolTip]}" />
+                                <Button
+                                    MinWidth="120"
+                                    Padding="12,4"
+                                    Click="ManageKeys_Click"
+                                    Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[LLM_ManageKeys]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[LLM_ManageKeys_ToolTip]}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <GroupBox
+                            Margin="0,0,0,10"
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionLLM_Header]}">
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Provider]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionLLM_Provider_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    ItemsSource="{Binding ProviderTypeOptions}"
+                                    SelectedItem="{Binding ProviderType, Mode=TwoWay}" />
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Credential]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionLLM_Credential_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    MinWidth="220"
+                                    Margin="0,8,0,0"
+                                    DisplayMemberPath="DisplayText"
+                                    ItemsSource="{Binding CredentialOptions}"
+                                    SelectedValue="{Binding SelectedCredentialId, Mode=TwoWay}"
+                                    SelectedValuePath="Id" />
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Model]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionLLM_Model_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    IsEditable="True"
+                                    ItemsSource="{Binding ModelOptions}"
+                                    Text="{Binding Model, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Temperature]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionLLM_Temperature_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding TemperatureText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                <TextBlock
+                                    Grid.Row="4"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_MaxTokens]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionLLM_MaxTokens_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding MaxTokensText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                <TextBlock
+                                    Grid.Row="5"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_TimeoutMs]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionLLM_Timeout_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="5"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding TimeoutMsText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[CorrectionLLM_Header]}">
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Provider]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CorrectionLLM_Provider_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    ItemsSource="{Binding ProviderTypeOptions}"
+                                    SelectedItem="{Binding CorrectionProviderType, Mode=TwoWay}" />
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Credential]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CorrectionLLM_Credential_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    DisplayMemberPath="DisplayText"
+                                    ItemsSource="{Binding CorrectionCredentialOptions}"
+                                    SelectedValue="{Binding SelectedCorrectionCredentialId, Mode=TwoWay}"
+                                    SelectedValuePath="Id" />
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[CorrectionLLM_ModelOverride]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[CorrectionLLM_ModelOverride_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    IsEditable="True"
+                                    ItemsSource="{Binding CorrectionModelOptions}"
+                                    Text="{Binding CorrectionModel, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Temperature]}" />
+                                <TextBox
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding CorrectionTemperatureText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                <TextBlock
+                                    Grid.Row="4"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_MaxTokens]}" />
+                                <TextBox
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding CorrectionMaxTokensText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                <TextBlock
+                                    Grid.Row="5"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_TimeoutMs]}" />
+                                <TextBox
+                                    Grid.Row="5"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding CorrectionTimeoutMsText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationLLM_Header]}"
+                            Margin="0,10,0,0">
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Provider]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationLLM_Provider_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    ItemsSource="{Binding ProviderTypeOptions}"
+                                    SelectedItem="{Binding TranslationProviderType, Mode=TwoWay}" />
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Credential]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationLLM_Credential_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    DisplayMemberPath="DisplayText"
+                                    ItemsSource="{Binding TranslationCredentialOptions}"
+                                    SelectedValuePath="Id"
+                                    SelectedValue="{Binding SelectedTranslationCredentialId, Mode=TwoWay}" />
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationLLM_ModelOverride]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationLLM_ModelOverride_ToolTip]}" />
+                                <ComboBox
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    IsEditable="True"
+                                    ItemsSource="{Binding TranslationModelOptions}"
+                                    Text="{Binding TranslationModel, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Temperature]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationLLM_Temperature_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding TranslationTemperatureText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                <TextBlock
+                                    Grid.Row="4"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_MaxTokens]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationLLM_MaxTokens_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding TranslationMaxTokensText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+
+                                <TextBlock
+                                    Grid.Row="5"
+                                    Grid.Column="0"
+                                    Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_TimeoutMs]}"
+                                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationLLM_Timeout_ToolTip]}" />
+                                <TextBox
+                                    Grid.Row="5"
+                                    Grid.Column="1"
+                                    Margin="0,8,0,0"
+                                    Text="{Binding TranslationTimeoutMsText, UpdateSourceTrigger=PropertyChanged, Delay=200, ValidatesOnNotifyDataErrors=True}" />
+                            </Grid>
+                        </GroupBox>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox
+                    Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[Prompts_Header]}">
+                    <StackPanel Margin="10">
+
+                        <Expander
+                            Margin="0,0,0,10"
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionPrompt_Header]}"
+                            IsExpanded="False">
+                            <StackPanel Margin="10,8,10,10">
+                                <TextBlock
+                                    Margin="0,0,0,6"
+                                    Foreground="Gray"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[CompletionPrompt_Description]}" />
+                                <TextBox
+                                    Height="140"
+                                    AcceptsReturn="True"
+                                    Text="{Binding SystemPrompt, UpdateSourceTrigger=PropertyChanged, Delay=200}"
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Auto" />
+                            </StackPanel>
+                        </Expander>
+
+                        <Expander
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[CorrectionPrompt_Header]}"
+                            IsExpanded="False">
+                            <StackPanel Margin="10,8,10,10">
+                                <TextBlock
+                                    Margin="0,0,0,6"
+                                    Foreground="Gray"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[CorrectionPrompt_Description]}" />
+                                <TextBox
+                                    Height="120"
+                                    AcceptsReturn="True"
+                                    Text="{Binding CorrectionSystemPrompt, UpdateSourceTrigger=PropertyChanged, Delay=200}"
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Auto" />
+                            </StackPanel>
+                        </Expander>
+
+                        <Expander
+                            Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationPrompt_Header]}"
+                            IsExpanded="False"
+                            Margin="0,10,0,0">
+                            <StackPanel Margin="10,8,10,10">
+                                <TextBlock
+                                    Margin="0,0,0,6"
+                                    Foreground="Gray"
+                                    Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[TranslationPrompt_Description]}" />
+                                <TextBox
+                                    Height="120"
+                                    AcceptsReturn="True"
+                                    Text="{Binding TranslationSystemPrompt, UpdateSourceTrigger=PropertyChanged, Delay=200}"
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Auto" />
+                            </StackPanel>
+                        </Expander>
+
+                    </StackPanel>
+                </GroupBox>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border
+            Grid.Row="2"
+            Margin="0,12,0,0"
+            Padding="10"
+            BorderBrush="#DDD"
+            BorderThickness="1"
+            CornerRadius="6">
+            <DockPanel LastChildFill="False">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    DockPanel.Dock="Left"
+                    Foreground="Gray"
+                    Text="{Binding Message}"
+                    ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Bottom_Message_ToolTip]}" />
+
+                <StackPanel
+                    HorizontalAlignment="Right"
+                    DockPanel.Dock="Right"
+                    Orientation="Horizontal">
+                    <Button
+                        Width="90"
+                        Margin="0,0,10,0"
+                        Command="{Binding ReloadCommand}"
+                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Settings_Reload]}"
+                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Settings_Reload_ToolTip]}" />
+                    <Button
+                        Width="90"
+                        Command="{Binding SaveCommand}"
+                        Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Settings_Save]}"
+                        ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[Settings_Save_ToolTip]}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

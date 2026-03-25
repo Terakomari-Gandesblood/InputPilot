@@ -1,0 +1,101 @@
+﻿<Window x:Class="InputEnhancement.UI.Settings.ProviderManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:InputEnhancement.UI.Localization"
+        Title="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_Title]}"
+        Width="980" Height="620"
+        Icon="/Assets/pencil.ico"
+        MinWidth="880" MinHeight="540">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_Providers]}" Grid.Column="0">
+            <DockPanel Margin="8">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_New]}" Width="80" Click="New_Click"/>
+                    <Button x:Name="DeleteOrResetButton"
+                            Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_DeleteOrReset]}"
+                            Width="110"
+                            Margin="8,0,0,0"
+                            Click="DeleteOrReset_Click"/>
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Refresh]}" Width="80" Margin="8,0,0,0" Click="Refresh_Click"/>
+                </StackPanel>
+
+                <ListBox x:Name="ProviderList"
+                         SelectionChanged="ProviderList_SelectionChanged"
+                         DisplayMemberPath="DisplayText"/>
+            </DockPanel>
+        </GroupBox>
+
+        <GroupBox Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Editor]}" Grid.Column="2">
+            <Grid Margin="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="120"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Id]}" VerticalAlignment="Center"/>
+                <TextBox x:Name="IdTextBox" Grid.Row="0" Grid.Column="1"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_DisplayName]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBox x:Name="DisplayNameTextBox" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_BaseUrlDefault]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBox x:Name="BaseUrlTextBox" Grid.Row="2" Grid.Column="1" Margin="0,8,0,0"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_ChatPath]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBox x:Name="PathTextBox" Grid.Row="3" Grid.Column="1" Margin="0,8,0,0"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_DefaultModel]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBox x:Name="DefaultModelTextBox" Grid.Row="4" Grid.Column="1" Margin="0,8,0,0"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_ApiKeyEnvVarOptional]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBox x:Name="DefaultEnvVarTextBox" Grid.Row="5" Grid.Column="1" Margin="0,8,0,0"/>
+
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Source]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="SourceTextBlock" Grid.Row="6" Grid.Column="1" Margin="0,8,0,0" Foreground="Gray"/>
+
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Models]}" Margin="0,8,0,0" VerticalAlignment="Top"/>
+                <TextBox x:Name="ModelsTextBox"
+                         Grid.Row="7" Grid.Column="1"
+                         Margin="0,8,0,0"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         TextWrapping="Wrap"
+                         ToolTip="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_Models_ToolTip]}"/>
+
+                <Border Grid.Row="8" Grid.ColumnSpan="2" Margin="0,12,0,0" Background="#11000000" CornerRadius="6">
+                    <TextBlock x:Name="StatusTextBlock"
+                               Margin="10"
+                               TextWrapping="Wrap"
+                               Foreground="Gray"
+                               Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Ready]}"/>
+                </Border>
+
+                <StackPanel Grid.Row="9" Grid.ColumnSpan="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0,12,0,0">
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[ProviderManagerWindow_SaveProvider]}" Width="120" Click="Save_Click"/>
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Close]}" Width="90" Margin="8,0,0,0" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>

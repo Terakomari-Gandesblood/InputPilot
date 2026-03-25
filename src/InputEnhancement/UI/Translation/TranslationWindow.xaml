@@ -1,0 +1,65 @@
+﻿<Window x:Class="InputEnhancement.UI.Translation.TranslationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="720"
+        SizeToContent="Height"
+        MaxHeight="520"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        AllowsTransparency="True"
+        Background="Transparent">
+    <Border x:Name="RootBorder"
+            CornerRadius="10"
+            BorderThickness="1"
+            Padding="12"
+            Background="#CC111111"
+            BorderBrush="#4AA3FF">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="TitleTextBlock"
+                       Grid.Row="0"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="#7EC8FF"
+                       Text="翻译中…" />
+
+            <ScrollViewer Grid.Row="1"
+                          Margin="0,10,0,0"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <TextBlock x:Name="OriginalLabelTextBlock"
+                               Margin="0,0,0,4"
+                               Foreground="Gray"
+                               Text="原文"/>
+
+                    <TextBlock x:Name="OriginalTextBlock"
+                               TextWrapping="Wrap"
+                               Foreground="White"/>
+
+                    <TextBlock x:Name="TranslatedLabelTextBlock"
+                               Margin="0,12,0,4"
+                               Foreground="Gray"
+                               Text="翻译结果"/>
+
+                    <TextBlock x:Name="TranslatedTextBlock"
+                               TextWrapping="Wrap"
+                               Foreground="White"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <TextBlock x:Name="HintTextBlock"
+                       Grid.Row="2"
+                       Margin="0,10,0,0"
+                       Foreground="Gray"
+                       Text="Tab 接受翻译 · Esc 关闭"/>
+        </Grid>
+    </Border>
+</Window>

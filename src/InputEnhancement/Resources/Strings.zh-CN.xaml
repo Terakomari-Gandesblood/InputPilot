@@ -1,0 +1,204 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="Settings_Title">InputPilot 设置</sys:String>
+    <sys:String x:Key="Settings_Save">保存</sys:String>
+    <sys:String x:Key="Settings_Save_ToolTip">保存当前配置到磁盘</sys:String>
+    <sys:String x:Key="Settings_Reload">重新加载</sys:String>
+    <sys:String x:Key="Settings_Reload_ToolTip">从磁盘重新加载配置</sys:String>
+
+    <sys:String x:Key="Top_SettingsFile">设置文件</sys:String>
+    <sys:String x:Key="Top_SettingsPath_ToolTip">当前加载和保存所使用的配置文件路径</sys:String>
+
+    <sys:String x:Key="General_Header">常规</sys:String>
+    <sys:String x:Key="General_Enabled">启用</sys:String>
+    <sys:String x:Key="General_Enabled_ToolTip">启用或禁用输入增强功能</sys:String>
+    <sys:String x:Key="General_Language">语言</sys:String>
+    <sys:String x:Key="General_StartWithWindows">开机启动</sys:String>
+    <sys:String x:Key="General_StartWithWindows_ToolTip">登录 Windows 后自动启动当前应用（当前用户）</sys:String>
+    
+    <sys:String x:Key="AppWhitelist_Header">应用白名单</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableCompletion">启用补全白名单</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableCompletion_ToolTip">启用后，只有白名单中的应用才允许触发补全</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableCorrection">启用纠错白名单</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableCorrection_ToolTip">启用后，只有白名单中的应用才允许触发纠错</sys:String>
+    <sys:String x:Key="AppWhitelist_IncludedInTranslation">包含在翻译白名单中</sys:String>
+    <sys:String x:Key="AppWhitelist_Manage">管理白名单...</sys:String>
+    <sys:String x:Key="AppWhitelist_Manage_ToolTip">统一管理共享应用目录、补全白名单、纠错白名单，以及相关同步和复制操作</sys:String>
+
+    <sys:String x:Key="Overlay_Header">悬浮窗</sys:String>
+    <sys:String x:Key="Overlay_Mode">模式</sys:String>
+    <sys:String x:Key="Overlay_Mode_ToolTip">悬浮窗模式：Fixed 为固定位置，FollowCaret 为跟随光标</sys:String>
+    <sys:String x:Key="Overlay_FallbackToFixed">降级为 Fixed</sys:String>
+    <sys:String x:Key="Overlay_FallbackToFixed_ToolTip">在 FollowCaret 模式下，如果拿不到光标位置则降级为 Fixed</sys:String>
+    <sys:String x:Key="Overlay_FixedPosition">固定位置</sys:String>
+    <sys:String x:Key="Overlay_FixedPosition_ToolTip">Fixed 模式下悬浮窗左上角坐标</sys:String>
+    <sys:String x:Key="Overlay_FixedSize">固定尺寸</sys:String>
+    <sys:String x:Key="Overlay_FixedSize_ToolTip">启用后悬浮窗按指定宽高显示</sys:String>
+    <sys:String x:Key="Overlay_FixedSize_Enable_ToolTip">启用固定尺寸；关闭后根据文字数量自动调整大小</sys:String>
+    <sys:String x:Key="Overlay_FollowOffset">跟随偏移</sys:String>
+    <sys:String x:Key="Overlay_FollowOffset_ToolTip">FollowCaret 模式下相对光标位置的偏移量</sys:String>
+    <sys:String x:Key="Overlay_MaxSize">最大尺寸</sys:String>
+    <sys:String x:Key="Overlay_MaxSize_ToolTip">最大尺寸限制</sys:String>
+    <sys:String x:Key="Overlay_Style">样式</sys:String>
+    <sys:String x:Key="Overlay_Style_ToolTip">字体大小、圆角和背景透明度等外观设置</sys:String>
+    <sys:String x:Key="Overlay_Font">字体</sys:String>
+    <sys:String x:Key="Overlay_Corner">圆角</sys:String>
+    <sys:String x:Key="Overlay_Opacity">透明度</sys:String>
+
+    <sys:String x:Key="BasicFeatures_Header">基础功能</sys:String>
+
+    <sys:String x:Key="CompletionBasic_Header">补全基础</sys:String>
+    <sys:String x:Key="Completion_Enable">启用补全</sys:String>
+    <sys:String x:Key="Completion_Enable_ToolTip">启用或禁用补全功能；点击后立即生效</sys:String>
+    <sys:String x:Key="Completion_IdleThreshold">空闲阈值（毫秒）</sys:String>
+    <sys:String x:Key="Completion_IdleThreshold_ToolTip">停止输入后，超过该时间才尝试触发建议</sys:String>
+    <sys:String x:Key="Completion_ContextMaxChars">上下文最大字符数</sys:String>
+    <sys:String x:Key="Completion_ContextMaxChars_ToolTip">从光标前提取的文本最多取多少字符；越大越准，但探测和请求可能更慢</sys:String>
+    <sys:String x:Key="Completion_MinCharsToTrigger">触发最小字符数</sys:String>
+    <sys:String x:Key="Completion_MinCharsToTrigger_ToolTip">光标前文本不足该长度时不触发建议</sys:String>
+    <sys:String x:Key="Completion_PasteDelay">粘贴延迟（毫秒）</sys:String>
+    <sys:String x:Key="Completion_PasteDelay_ToolTip">Clipboard 模式下，发送 Ctrl+V 后额外等待多少毫秒再恢复剪贴板</sys:String>
+    <sys:String x:Key="Completion_Keys_ToolTip">接受和取消补全建议的按键</sys:String>
+    <sys:String x:Key="Completion_Insert">插入</sys:String>
+    <sys:String x:Key="Completion_Insert_ToolTip">补全文本插入方式和剪贴板相关设置</sys:String>
+    <sys:String x:Key="Completion_InsertMode_ToolTip">Auto 会按当前应用自动选择；Unicode 最稳定但不处理多行；UnicodeLines 支持换行，但部分应用可能失效；Clipboard 通过剪贴板粘贴，兼容性较高，但可能带来卡顿</sys:String>
+    <sys:String x:Key="Completion_Restore">恢复</sys:String>
+    <sys:String x:Key="Completion_Restore_ToolTip">Clipboard 模式下是否恢复原剪贴板：Full 最完整但可能更卡，TextOnly 更平衡，None 最快但会保留补全文本到剪贴板</sys:String>
+
+    <sys:String x:Key="CorrectionBasic_Header">纠错基础</sys:String>
+    <sys:String x:Key="Correction_Enable">启用手动纠错</sys:String>
+    <sys:String x:Key="Correction_Enable_ToolTip">启用手动纠错，先选中文本，再按触发键进行纠错</sys:String>
+    <sys:String x:Key="Correction_SuppressTriggerKey">纠错触发键本应用优先</sys:String>
+    <sys:String x:Key="Correction_SuppressTriggerKey_ToolTip">启用后，当能触发纠错时，优先由本应用处理热键。</sys:String>
+    <sys:String x:Key="Correction_Keys_ToolTip">纠错触发和循环切换按键</sys:String>
+    <sys:String x:Key="Correction_Trigger">触发</sys:String>
+    <sys:String x:Key="Correction_Cycle">循环</sys:String>
+    <sys:String x:Key="Correction_Cycle_ToolTip">纠错浮窗显示后，用于循环切换“全部 / 第1处 / 第2处 / ...”</sys:String>
+
+    <sys:String x:Key="AppWhitelist_EnableTranslation">启用翻译白名单</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableTranslation_ToolTip">仅在白名单应用中启用翻译功能</sys:String>
+    <sys:String x:Key="TranslationBasic_Header">翻译基础</sys:String>
+    <sys:String x:Key="Translation_Enable">启用翻译</sys:String>
+    <sys:String x:Key="Translation_Enable_ToolTip">启用手动触发的翻译功能</sys:String>
+    <sys:String x:Key="Translation_SuppressTriggerKey">翻译触发键本应用优先</sys:String>
+    <sys:String x:Key="Translation_SuppressTriggerKey_ToolTip">启用后，当能够触发翻译时，优先由本应用处理热键。</sys:String>
+    <sys:String x:Key="Translation_Keys_ToolTip">配置翻译功能的触发按键</sys:String>
+    <sys:String x:Key="Translation_Trigger">触发</sys:String>
+    <sys:String x:Key="Translation_TargetLanguage">目标语言</sys:String>
+    <sys:String x:Key="Translation_TargetLanguage_ToolTip">设置翻译输出的目标语言</sys:String>
+  
+    <sys:String x:Key="LLMSettings_Header">LLM 设置</sys:String>
+    <sys:String x:Key="LLM_Management_Description">Provider 和凭据管理</sys:String>
+    <sys:String x:Key="LLM_ManageProviders">管理 Providers...</sys:String>
+    <sys:String x:Key="LLM_ManageProviders_ToolTip">打开 Provider 管理界面</sys:String>
+    <sys:String x:Key="LLM_ManageKeys">管理 Keys...</sys:String>
+    <sys:String x:Key="LLM_ManageKeys_ToolTip">打开独立的 Key 管理界面</sys:String>
+
+    <sys:String x:Key="CompletionLLM_Header">补全 LLM</sys:String>
+    <sys:String x:Key="CompletionLLM_Provider_ToolTip">选择使用哪种 LLM 提供方</sys:String>
+    <sys:String x:Key="CompletionLLM_Credential_ToolTip">选择当前 Provider 使用的 Key 或环境变量凭据</sys:String>
+    <sys:String x:Key="CompletionLLM_Model_ToolTip">模型名称</sys:String>
+    <sys:String x:Key="CompletionLLM_Temperature_ToolTip">采样温度：越低越稳定，越高越发散</sys:String>
+    <sys:String x:Key="CompletionLLM_MaxTokens_ToolTip">单次回复长度，越大回复越长，但成本与耗时越高</sys:String>
+    <sys:String x:Key="CompletionLLM_Timeout_ToolTip">超过该时间仍无响应则取消请求并提示错误</sys:String>
+
+    <sys:String x:Key="CorrectionLLM_Header">纠错 LLM</sys:String>
+    <sys:String x:Key="CorrectionLLM_Provider_ToolTip">纠错功能使用的 Provider；为空时回退到补全 Provider</sys:String>
+    <sys:String x:Key="CorrectionLLM_Credential_ToolTip">纠错功能使用的凭据；为空时回退到补全 Credential</sys:String>
+    <sys:String x:Key="CorrectionLLM_ModelOverride">模型</sys:String>
+    <sys:String x:Key="CorrectionLLM_ModelOverride_ToolTip">为空时回退到补全 Model</sys:String>
+
+    <sys:String x:Key="TranslationLLM_Header">翻译 LLM</sys:String>
+    <sys:String x:Key="TranslationLLM_Provider_ToolTip">选择翻译功能使用的模型提供商</sys:String>
+    <sys:String x:Key="TranslationLLM_Credential_ToolTip">选择翻译功能使用的凭据</sys:String>
+    <sys:String x:Key="TranslationLLM_ModelOverride">模型覆盖（可选）</sys:String>
+    <sys:String x:Key="TranslationLLM_ModelOverride_ToolTip">可选地为翻译功能指定单独模型；留空则使用提供商默认模型</sys:String>
+    <sys:String x:Key="TranslationLLM_Temperature_ToolTip">控制翻译结果的随机性</sys:String>
+    <sys:String x:Key="TranslationLLM_MaxTokens_ToolTip">限制翻译响应的最大输出 token 数</sys:String>
+    <sys:String x:Key="TranslationLLM_Timeout_ToolTip">设置翻译请求的超时时间（毫秒）</sys:String>
+
+    <sys:String x:Key="Prompts_Header">提示词</sys:String>
+    <sys:String x:Key="CompletionPrompt_Header">补全提示词</sys:String>
+    <sys:String x:Key="CompletionPrompt_Description">补全功能使用的系统提示词</sys:String>
+    <sys:String x:Key="CorrectionPrompt_Header">纠错提示词</sys:String>
+    <sys:String x:Key="CorrectionPrompt_Description">纠错功能使用的系统提示词</sys:String>
+    <sys:String x:Key="TranslationPrompt_Header">翻译提示词</sys:String>
+    <sys:String x:Key="TranslationPrompt_Description">自定义发送给模型的翻译提示词。</sys:String>
+
+    <sys:String x:Key="Bottom_Message_ToolTip">当前状态与校验信息</sys:String>
+
+    <sys:String x:Key="Common_Left">Left</sys:String>
+    <sys:String x:Key="Common_Top">Top</sys:String>
+    <sys:String x:Key="Common_Px">px</sys:String>
+    <sys:String x:Key="Common_W">W</sys:String>
+    <sys:String x:Key="Common_H">H</sys:String>
+    <sys:String x:Key="Common_X">X</sys:String>
+    <sys:String x:Key="Common_Y">Y</sys:String>
+    <sys:String x:Key="Common_Enable">启用</sys:String>
+    <sys:String x:Key="Common_Keys">按键</sys:String>
+    <sys:String x:Key="Common_Accept">接受</sys:String>
+    <sys:String x:Key="Common_Cancel">取消</sys:String>
+    <sys:String x:Key="Common_Mode">模式</sys:String>
+    <sys:String x:Key="Common_Provider">Provider</sys:String>
+    <sys:String x:Key="Common_Credential">凭据</sys:String>
+    <sys:String x:Key="Common_Model">模型</sys:String>
+    <sys:String x:Key="Common_Temperature">Temperature</sys:String>
+    <sys:String x:Key="Common_MaxTokens">Max Tokens</sys:String>
+    <sys:String x:Key="Common_TimeoutMs">超时（毫秒）</sys:String>
+
+    <sys:String x:Key="AppWhitelistWindow_Title">应用白名单</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_SharedCatalog">共享应用目录</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_SyncContents">同步内容</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_CopyCompToCorr">补全 -&gt; 纠错</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_CopyCorrToComp">纠错 -&gt; 补全</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_Application">应用</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_Comp">补全</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_Corr">纠错</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_Trans">翻译</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_IncludedInCompletion">包含在补全白名单中</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_IncludedInCorrection">包含在纠错白名单中</sys:String>
+    
+    <sys:String x:Key="KeyManagerWindow_Title">Key 管理</sys:String>
+    <sys:String x:Key="KeyManagerWindow_Credentials">凭据</sys:String>
+    <sys:String x:Key="KeyManagerWindow_ProviderOptional">Provider（可选）</sys:String>
+    <sys:String x:Key="KeyManagerWindow_ApiKey">API Key</sys:String>
+    <sys:String x:Key="KeyManagerWindow_ApiKeyHint">新建时必填；编辑已有 Key 时留空表示保持原值</sys:String>
+    <sys:String x:Key="KeyManagerWindow_EnvVarName">环境变量名</sys:String>
+
+    <sys:String x:Key="ProviderManagerWindow_Title">Provider 管理</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_Providers">Providers</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_DeleteOrReset">删除 / 重置</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_BaseUrlDefault">默认 BaseUrl</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_ChatPath">Chat 路径</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_DefaultModel">默认模型</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_ApiKeyEnvVarOptional">ApiKey 环境变量（可选）</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_Models_ToolTip">每行一个模型名，或用逗号分隔</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_SaveProvider">保存 Provider</sys:String>
+
+    <sys:String x:Key="RunningAppsPickerWindow_Title">选择运行中的应用</sys:String>
+    <sys:String x:Key="RunningAppsPickerWindow_Description">请选择一个正在运行的应用。列表已去重，并且只保留可见的、类似应用程序的进程。</sys:String>
+
+    <sys:String x:Key="Common_AddApps">添加应用...</sys:String>
+    <sys:String x:Key="Common_Delete">删除</sys:String>
+    <sys:String x:Key="Common_Refresh">刷新</sys:String>
+    <sys:String x:Key="Common_Editor">编辑区</sys:String>
+    <sys:String x:Key="Common_DisplayName">显示名称</sys:String>
+    <sys:String x:Key="Common_ProcessName">进程名</sys:String>
+    <sys:String x:Key="Common_ProcessPathOptional">进程路径（可选）</sys:String>
+    <sys:String x:Key="Common_EntryEnabled">条目启用</sys:String>
+    <sys:String x:Key="Common_Ready">就绪。</sys:String>
+    <sys:String x:Key="Common_SaveEntry">保存条目</sys:String>
+    <sys:String x:Key="Common_Close">关闭</sys:String>
+    <sys:String x:Key="Common_New">新建</sys:String>
+    <sys:String x:Key="Common_Name">名称</sys:String>
+    <sys:String x:Key="Common_Source">来源</sys:String>
+    <sys:String x:Key="Common_Validate">校验</sys:String>
+    <sys:String x:Key="Common_Preview">预览</sys:String>
+    <sys:String x:Key="Common_Id">Id</sys:String>
+    <sys:String x:Key="Common_Models">模型</sys:String>
+    <sys:String x:Key="Common_Select">选择</sys:String>
+
+</ResourceDictionary>

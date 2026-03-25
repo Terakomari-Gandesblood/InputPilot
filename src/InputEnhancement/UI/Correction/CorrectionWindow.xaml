@@ -1,0 +1,67 @@
+﻿<Window x:Class="InputEnhancement.UI.Correction.CorrectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="520"
+        SizeToContent="Height"
+        MaxHeight="520"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Border x:Name="RootBorder"
+            CornerRadius="10"
+            BorderThickness="1"
+            Padding="12"
+            Background="#CC111111"
+            BorderBrush="#FF6B6B">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="TitleTextBlock"
+                       Grid.Row="0"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="#FF8A8A"
+                       Text="检测中…" />
+
+            <ScrollViewer Grid.Row="1"
+                          Margin="0,10,0,0"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <TextBlock x:Name="OriginalLabelTextBlock"
+                               Margin="0,0,0,4"
+                               Foreground="Gray"
+                               Text="原文"/>
+
+                    <TextBlock x:Name="OriginalTextBlock"
+                               TextWrapping="Wrap"
+                               Foreground="White"/>
+
+                    <TextBlock x:Name="CorrectedLabelTextBlock"
+                               Margin="0,12,0,4"
+                               Foreground="Gray"
+                               Text="建议"/>
+
+                    <TextBlock x:Name="CorrectedTextBlock"
+                               TextWrapping="Wrap"
+                               Foreground="White"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <TextBlock x:Name="HintTextBlock"
+                       Grid.Row="2"
+                       Margin="0,10,0,0"
+                       Foreground="Gray"
+                       Text="Tab 接受全部 · Esc 关闭"/>
+        </Grid>
+    </Border>
+</Window>

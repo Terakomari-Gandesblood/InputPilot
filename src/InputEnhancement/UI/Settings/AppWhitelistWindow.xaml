@@ -1,0 +1,163 @@
+﻿<Window x:Class="InputEnhancement.UI.Settings.AppWhitelistWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:InputEnhancement.UI.Localization"
+        Title="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelistWindow_Title]}"
+        Width="740" Height="620"
+        Icon="/Assets/pencil.ico"
+        MinWidth="800" MinHeight="540">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="353"/>
+            <ColumnDefinition Width="12"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelistWindow_SharedCatalog]}" Grid.Column="0">
+            <DockPanel Margin="8">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Vertical" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="90"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0"
+                                Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_AddApps]}"
+                                Margin="0,0,8,0"
+                                Click="AddFromRunningApps_Click"/>
+
+                        <Button Grid.Column="1"
+                                Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Delete]}"
+                                Margin="0,0,8,0"
+                                Click="Delete_Click"/>
+
+                        <Button Grid.Column="2"
+                                Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Refresh]}"
+                                Click="Refresh_Click"/>
+                    </Grid>
+                </StackPanel>
+
+                <ListView x:Name="AppList"
+                          SelectionChanged="AppList_SelectionChanged">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelistWindow_Application]}" Width="180">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DisplayText}"
+                               TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding DisplayText}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelistWindow_Comp]}" Width="60">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IncludedInCompletion, Mode=OneWay}"
+                              HorizontalAlignment="Center"
+                              Checked="CompletionListCheckBox_Changed"
+                              Unchecked="CompletionListCheckBox_Changed"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelistWindow_Corr]}" Width="60">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IncludedInCorrection, Mode=OneWay}"
+                                          HorizontalAlignment="Center"
+                                          Checked="CorrectionListCheckBox_Changed"
+                                          Unchecked="CorrectionListCheckBox_Changed"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelistWindow_Trans]}" Width="60">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IncludedInTranslation, Mode=OneWay}"
+                                          HorizontalAlignment="Center"
+                                          Checked="TranslationListCheckBox_Changed"
+                                          Unchecked="TranslationListCheckBox_Changed"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </DockPanel>
+        </GroupBox>
+
+        <GroupBox Header="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Editor]}" Grid.Column="2">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_DisplayName]}" VerticalAlignment="Center"/>
+                <TextBox x:Name="NameTextBox" Grid.Row="0" Grid.Column="1"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_ProcessName]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBox x:Name="ProcessNameTextBox" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_ProcessPathOptional]}" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBox x:Name="ProcessPathTextBox" Grid.Row="2" Grid.Column="1" Margin="0,8,0,0"/>
+
+                <CheckBox x:Name="EntryEnabledCheckBox"
+                          Grid.Row="3" Grid.ColumnSpan="2"
+                          Margin="0,10,0,0"
+                          Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_EntryEnabled]}"
+                          IsChecked="True"/>
+
+                <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                    <CheckBox x:Name="IncludedInCompletionWhitelistCheckBox">
+                        <TextBlock Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelistWindow_IncludedInCompletion]}"
+                   TextWrapping="Wrap"/>
+                    </CheckBox>
+
+                    <CheckBox x:Name="IncludedInCorrectionWhitelistCheckBox"
+              Margin="0,6,0,0">
+                        <TextBlock Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelistWindow_IncludedInCorrection]}"
+                   TextWrapping="Wrap"/>
+                    </CheckBox>
+
+                    <CheckBox x:Name="IncludedInTranslationWhitelistCheckBox"
+                              Margin="0,6,0,0">
+                        <TextBlock
+                            Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[AppWhitelist_IncludedInTranslation]}"
+                            TextWrapping="Wrap"/>
+                    </CheckBox>
+                </StackPanel>
+
+                <Border Grid.Row="5" Grid.ColumnSpan="2" Margin="0,12,0,0" Background="#11000000" CornerRadius="6">
+                    <TextBlock x:Name="StatusTextBlock"
+                               Margin="10"
+                               TextWrapping="Wrap"
+                               Foreground="Gray"
+                               Text="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Ready]}"/>
+                </Border>
+
+                <StackPanel Grid.Row="6" Grid.ColumnSpan="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0,12,0,0">
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_SaveEntry]}" Width="110" Click="Save_Click"/>
+                    <Button Content="{Binding Source={x:Static loc:Loc.Instance}, Path=[Common_Close]}" Width="90" Margin="8,0,0,0" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>

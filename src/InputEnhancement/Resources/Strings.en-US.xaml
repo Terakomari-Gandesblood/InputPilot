@@ -1,0 +1,204 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="Settings_Title">InputPilot Settings</sys:String>
+    <sys:String x:Key="Settings_Save">Save</sys:String>
+    <sys:String x:Key="Settings_Save_ToolTip">Save current settings to disk</sys:String>
+    <sys:String x:Key="Settings_Reload">Reload</sys:String>
+    <sys:String x:Key="Settings_Reload_ToolTip">Reload settings from disk</sys:String>
+
+    <sys:String x:Key="Top_SettingsFile">Settings File</sys:String>
+    <sys:String x:Key="Top_SettingsPath_ToolTip">Path of the configuration file used for loading and saving</sys:String>
+
+    <sys:String x:Key="General_Header">General</sys:String>
+    <sys:String x:Key="General_Enabled">Enabled</sys:String>
+    <sys:String x:Key="General_Enabled_ToolTip">Enable or disable the input enhancement feature</sys:String>
+    <sys:String x:Key="General_Language">Language</sys:String>
+    <sys:String x:Key="General_StartWithWindows">Start with Windows</sys:String>
+    <sys:String x:Key="General_StartWithWindows_ToolTip">Automatically start this app when you sign in to Windows (current user)</sys:String>
+    
+    <sys:String x:Key="AppWhitelist_Header">App Whitelist</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableCompletion">Enable completion whitelist</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableCompletion_ToolTip">When enabled, completion is only allowed in apps included in the whitelist</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableCorrection">Enable correction whitelist</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableCorrection_ToolTip">When enabled, correction is only allowed in apps included in the whitelist</sys:String>
+    <sys:String x:Key="AppWhitelist_IncludedInTranslation">Included in translation whitelist</sys:String>
+    <sys:String x:Key="AppWhitelist_Manage">Manage Whitelist...</sys:String>
+    <sys:String x:Key="AppWhitelist_Manage_ToolTip">Manage the shared app catalog, completion whitelist, correction whitelist, and related sync/copy operations</sys:String>
+
+    <sys:String x:Key="Overlay_Header">Overlay</sys:String>
+    <sys:String x:Key="Overlay_Mode">Mode</sys:String>
+    <sys:String x:Key="Overlay_Mode_ToolTip">Overlay mode: Fixed keeps a fixed position, FollowCaret follows the caret</sys:String>
+    <sys:String x:Key="Overlay_FallbackToFixed">Fallback to Fixed</sys:String>
+    <sys:String x:Key="Overlay_FallbackToFixed_ToolTip">In FollowCaret mode, fall back to Fixed if the caret position cannot be obtained</sys:String>
+    <sys:String x:Key="Overlay_FixedPosition">Fixed Position</sys:String>
+    <sys:String x:Key="Overlay_FixedPosition_ToolTip">Top-left coordinate of the overlay in Fixed mode</sys:String>
+    <sys:String x:Key="Overlay_FixedSize">Fixed Size</sys:String>
+    <sys:String x:Key="Overlay_FixedSize_ToolTip">When enabled, the overlay uses the specified width and height</sys:String>
+    <sys:String x:Key="Overlay_FixedSize_Enable_ToolTip">Enable fixed size; when disabled, the overlay auto-sizes based on text length</sys:String>
+    <sys:String x:Key="Overlay_FollowOffset">Follow Offset</sys:String>
+    <sys:String x:Key="Overlay_FollowOffset_ToolTip">Offset relative to the caret position in FollowCaret mode</sys:String>
+    <sys:String x:Key="Overlay_MaxSize">Max Size</sys:String>
+    <sys:String x:Key="Overlay_MaxSize_ToolTip">Maximum size limit</sys:String>
+    <sys:String x:Key="Overlay_Style">Style</sys:String>
+    <sys:String x:Key="Overlay_Style_ToolTip">Appearance settings such as font size, corner radius, and background opacity</sys:String>
+    <sys:String x:Key="Overlay_Font">Font</sys:String>
+    <sys:String x:Key="Overlay_Corner">Corner</sys:String>
+    <sys:String x:Key="Overlay_Opacity">Opacity</sys:String>
+
+    <sys:String x:Key="BasicFeatures_Header">Basic Features</sys:String>
+
+    <sys:String x:Key="CompletionBasic_Header">Completion Basic</sys:String>
+    <sys:String x:Key="Completion_Enable">Enable completion</sys:String>
+    <sys:String x:Key="Completion_Enable_ToolTip">Enable or disable completion; takes effect immediately when clicked</sys:String>
+    <sys:String x:Key="Completion_IdleThreshold">Idle Threshold (ms)</sys:String>
+    <sys:String x:Key="Completion_IdleThreshold_ToolTip">Completion is only triggered after input has been idle longer than this threshold</sys:String>
+    <sys:String x:Key="Completion_ContextMaxChars">Context Max Chars</sys:String>
+    <sys:String x:Key="Completion_ContextMaxChars_ToolTip">Maximum number of characters extracted before the caret; larger values may improve accuracy but can slow probing and requests</sys:String>
+    <sys:String x:Key="Completion_MinCharsToTrigger">Min Chars to Trigger</sys:String>
+    <sys:String x:Key="Completion_MinCharsToTrigger_ToolTip">Do not trigger completion if the text before the caret is shorter than this length</sys:String>
+    <sys:String x:Key="Completion_PasteDelay">Paste Delay (ms)</sys:String>
+    <sys:String x:Key="Completion_PasteDelay_ToolTip">Extra wait time after sending Ctrl+V in Clipboard mode before restoring the clipboard</sys:String>
+    <sys:String x:Key="Completion_Keys_ToolTip">Keys used to accept or cancel completion suggestions</sys:String>
+    <sys:String x:Key="Completion_Insert">Insert</sys:String>
+    <sys:String x:Key="Completion_Insert_ToolTip">Insertion mode and clipboard-related settings for completion text</sys:String>
+    <sys:String x:Key="Completion_InsertMode_ToolTip">Auto chooses automatically per application; Unicode is the most stable but does not support multi-line; UnicodeLines supports line breaks but may fail in some apps; Clipboard pastes through the clipboard with broader compatibility but may introduce lag</sys:String>
+    <sys:String x:Key="Completion_Restore">Restore</sys:String>
+    <sys:String x:Key="Completion_Restore_ToolTip">Whether to restore the original clipboard in Clipboard mode: Full is the most complete but may be slower, TextOnly is more balanced, None is the fastest but leaves the completion text in the clipboard</sys:String>
+
+    <sys:String x:Key="CorrectionBasic_Header">Correction Basic</sys:String>
+    <sys:String x:Key="Correction_Enable">Enable manual correction</sys:String>
+    <sys:String x:Key="Correction_Enable_ToolTip">Enable manual correction, Select text first, then press the trigger key to correct</sys:String>
+    <sys:String x:Key="Correction_SuppressTriggerKey">Prioritize correction trigger key for this app</sys:String>
+    <sys:String x:Key="Correction_SuppressTriggerKey_ToolTip">When enabled, the trigger key is swallowed only if correction can actually be triggered in the current context.</sys:String>
+    <sys:String x:Key="Correction_Keys_ToolTip">Keys used to trigger correction and cycle through results</sys:String>
+    <sys:String x:Key="Correction_Trigger">Trigger</sys:String>
+    <sys:String x:Key="Correction_Cycle">Cycle</sys:String>
+    <sys:String x:Key="Correction_Cycle_ToolTip">After the correction overlay is shown, use this key to cycle through “All / Item 1 / Item 2 / ...”</sys:String>
+
+    <sys:String x:Key="AppWhitelist_EnableTranslation">Enable translation whitelist</sys:String>
+    <sys:String x:Key="AppWhitelist_EnableTranslation_ToolTip">Enable translation only in whitelisted applications</sys:String>
+    <sys:String x:Key="TranslationBasic_Header">Translation Basic</sys:String>
+    <sys:String x:Key="Translation_Enable">Enable translation</sys:String>
+    <sys:String x:Key="Translation_Enable_ToolTip">Enable manually triggered translation</sys:String>
+    <sys:String x:Key="Translation_SuppressTriggerKey">Prioritize translation trigger key for this app</sys:String>
+    <sys:String x:Key="Translation_SuppressTriggerKey_ToolTip">When enabled, the trigger key is swallowed only if translation can actually be triggered in the current context.</sys:String>
+    <sys:String x:Key="Translation_Keys_ToolTip">Configure the trigger key for translation</sys:String>
+    <sys:String x:Key="Translation_Trigger">Trigger</sys:String>
+    <sys:String x:Key="Translation_TargetLanguage">Target language</sys:String>
+    <sys:String x:Key="Translation_TargetLanguage_ToolTip">Set the target language for translation output</sys:String>
+
+    <sys:String x:Key="LLMSettings_Header">LLM Settings</sys:String>
+    <sys:String x:Key="LLM_Management_Description">Provider and credential management</sys:String>
+    <sys:String x:Key="LLM_ManageProviders">Manage Providers...</sys:String>
+    <sys:String x:Key="LLM_ManageProviders_ToolTip">Open the provider management window</sys:String>
+    <sys:String x:Key="LLM_ManageKeys">Manage Keys...</sys:String>
+    <sys:String x:Key="LLM_ManageKeys_ToolTip">Open the standalone key management window</sys:String>
+
+    <sys:String x:Key="CompletionLLM_Header">Completion LLM</sys:String>
+    <sys:String x:Key="CompletionLLM_Provider_ToolTip">Select which LLM provider to use</sys:String>
+    <sys:String x:Key="CompletionLLM_Credential_ToolTip">Select the key or environment-variable credential used by the current provider</sys:String>
+    <sys:String x:Key="CompletionLLM_Model_ToolTip">Model name</sys:String>
+    <sys:String x:Key="CompletionLLM_Temperature_ToolTip">Sampling temperature: lower is more stable, higher is more diverse</sys:String>
+    <sys:String x:Key="CompletionLLM_MaxTokens_ToolTip">Maximum response length per request; larger values allow longer replies but increase cost and latency</sys:String>
+    <sys:String x:Key="CompletionLLM_Timeout_ToolTip">Cancel the request and report an error if no response is received within this time</sys:String>
+
+    <sys:String x:Key="CorrectionLLM_Header">Correction LLM</sys:String>
+    <sys:String x:Key="CorrectionLLM_Provider_ToolTip">Provider used by correction; when empty, it falls back to the completion provider</sys:String>
+    <sys:String x:Key="CorrectionLLM_Credential_ToolTip">Credential used by correction; when empty, it falls back to the completion credential</sys:String>
+    <sys:String x:Key="CorrectionLLM_ModelOverride">Model</sys:String>
+    <sys:String x:Key="CorrectionLLM_ModelOverride_ToolTip">Leave empty to fall back to the completion model</sys:String>
+
+    <sys:String x:Key="TranslationLLM_Header">Translation LLM</sys:String>
+    <sys:String x:Key="TranslationLLM_Provider_ToolTip">Select the model provider used for translation</sys:String>
+    <sys:String x:Key="TranslationLLM_Credential_ToolTip">Select the credential used for translation</sys:String>
+    <sys:String x:Key="TranslationLLM_ModelOverride">Model Override (optional)</sys:String>
+    <sys:String x:Key="TranslationLLM_ModelOverride_ToolTip">Optionally specify a separate model for translation; leave empty to use the provider default</sys:String>
+    <sys:String x:Key="TranslationLLM_Temperature_ToolTip">Control the randomness of translation results</sys:String>
+    <sys:String x:Key="TranslationLLM_MaxTokens_ToolTip">Limit the maximum output tokens for translation responses</sys:String>
+    <sys:String x:Key="TranslationLLM_Timeout_ToolTip">Set the timeout for translation requests in milliseconds</sys:String>
+
+    <sys:String x:Key="Prompts_Header">Prompts</sys:String>
+    <sys:String x:Key="CompletionPrompt_Header">Completion Prompt</sys:String>
+    <sys:String x:Key="CompletionPrompt_Description">System prompt used by the completion feature</sys:String>
+    <sys:String x:Key="CorrectionPrompt_Header">Correction Prompt</sys:String>
+    <sys:String x:Key="CorrectionPrompt_Description">System prompt used by the correction feature</sys:String>
+    <sys:String x:Key="TranslationPrompt_Header">Translation Prompt</sys:String>
+    <sys:String x:Key="TranslationPrompt_Description">Customize the translation prompt sent to the model.</sys:String>
+
+    <sys:String x:Key="Bottom_Message_ToolTip">Current status and validation message</sys:String>
+
+    <sys:String x:Key="Common_Left">Left</sys:String>
+    <sys:String x:Key="Common_Top">Top</sys:String>
+    <sys:String x:Key="Common_Px">px</sys:String>
+    <sys:String x:Key="Common_W">W</sys:String>
+    <sys:String x:Key="Common_H">H</sys:String>
+    <sys:String x:Key="Common_X">X</sys:String>
+    <sys:String x:Key="Common_Y">Y</sys:String>
+    <sys:String x:Key="Common_Enable">Enable</sys:String>
+    <sys:String x:Key="Common_Keys">Keys</sys:String>
+    <sys:String x:Key="Common_Accept">Accept</sys:String>
+    <sys:String x:Key="Common_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Common_Mode">Mode</sys:String>
+    <sys:String x:Key="Common_Provider">Provider</sys:String>
+    <sys:String x:Key="Common_Credential">Credential</sys:String>
+    <sys:String x:Key="Common_Model">Model</sys:String>
+    <sys:String x:Key="Common_Temperature">Temperature</sys:String>
+    <sys:String x:Key="Common_MaxTokens">Max Tokens</sys:String>
+    <sys:String x:Key="Common_TimeoutMs">Timeout (ms)</sys:String>
+
+    <sys:String x:Key="AppWhitelistWindow_Title">App Whitelist</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_SharedCatalog">Shared App Catalog</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_SyncContents">Sync contents</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_CopyCompToCorr">Comp -&gt; Corr</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_CopyCorrToComp">Corr -&gt; Comp</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_Application">Application</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_Comp">Comp</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_Corr">Corr</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_Trans">Trans</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_IncludedInCompletion">Included in completion whitelist</sys:String>
+    <sys:String x:Key="AppWhitelistWindow_IncludedInCorrection">Included in correction whitelist</sys:String>
+
+    <sys:String x:Key="KeyManagerWindow_Title">Key Manager</sys:String>
+    <sys:String x:Key="KeyManagerWindow_Credentials">Credentials</sys:String>
+    <sys:String x:Key="KeyManagerWindow_ProviderOptional">Provider (optional)</sys:String>
+    <sys:String x:Key="KeyManagerWindow_ApiKey">API Key</sys:String>
+    <sys:String x:Key="KeyManagerWindow_ApiKeyHint">Required when creating a new entry; when editing an existing key, leave empty to keep the current value.</sys:String>
+    <sys:String x:Key="KeyManagerWindow_EnvVarName">Environment Variable Name</sys:String>
+
+    <sys:String x:Key="ProviderManagerWindow_Title">Provider Manager</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_Providers">Providers</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_DeleteOrReset">Delete / Reset</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_BaseUrlDefault">BaseUrl Default</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_ChatPath">Chat Path</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_DefaultModel">Default Model</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_ApiKeyEnvVarOptional">ApiKey EnvVar (optional)</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_Models_ToolTip">One model name per line, or separated by commas.</sys:String>
+    <sys:String x:Key="ProviderManagerWindow_SaveProvider">Save Provider</sys:String>
+
+    <sys:String x:Key="RunningAppsPickerWindow_Title">Choose Running App</sys:String>
+    <sys:String x:Key="RunningAppsPickerWindow_Description">Select one running app. The list is deduplicated and only keeps visible app-like processes.</sys:String>
+
+    <sys:String x:Key="Common_AddApps">Add Apps...</sys:String>
+    <sys:String x:Key="Common_Delete">Delete</sys:String>
+    <sys:String x:Key="Common_Refresh">Refresh</sys:String>
+    <sys:String x:Key="Common_Editor">Editor</sys:String>
+    <sys:String x:Key="Common_DisplayName">Display Name</sys:String>
+    <sys:String x:Key="Common_ProcessName">Process Name</sys:String>
+    <sys:String x:Key="Common_ProcessPathOptional">Process Path (optional)</sys:String>
+    <sys:String x:Key="Common_EntryEnabled">Entry enabled</sys:String>
+    <sys:String x:Key="Common_Ready">Ready.</sys:String>
+    <sys:String x:Key="Common_SaveEntry">Save Entry</sys:String>
+    <sys:String x:Key="Common_Close">Close</sys:String>
+    <sys:String x:Key="Common_New">New</sys:String>
+    <sys:String x:Key="Common_Name">Name</sys:String>
+    <sys:String x:Key="Common_Source">Source</sys:String>
+    <sys:String x:Key="Common_Validate">Validate</sys:String>
+    <sys:String x:Key="Common_Preview">Preview</sys:String>
+    <sys:String x:Key="Common_Id">Id</sys:String>
+    <sys:String x:Key="Common_Models">Models</sys:String>
+    <sys:String x:Key="Common_Select">Select</sys:String>
+
+</ResourceDictionary>

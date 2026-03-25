@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+	<UseWindowsForms>true</UseWindowsForms>
+	<ApplicationIcon>pencil.ico</ApplicationIcon>
+	<AssemblyName>InputPilot</AssemblyName>
+	<Product>InputPilot</Product>
+	<Company>GHY</Company>
+	<Description>AI Input Enhancement Tool</Description>
+
+	  <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+	  <SelfContained>true</SelfContained>
+	  <PublishSingleFile>true</PublishSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\kaguya.ico" />
+    <None Remove="Assets\pencil.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\kaguya.ico" />
+    <Resource Include="Assets\pencil.ico" />
+  </ItemGroup>
+	
+</Project>
