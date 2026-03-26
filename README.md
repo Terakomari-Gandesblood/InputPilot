@@ -259,6 +259,7 @@ The current public version mainly demonstrates the following core capabilities:
 - Not all applications currently allow reliable detection of editable text regions
 - The current version works mainly in browsers, Word, txt editors, and some IDEs
 - Different applications behave differently with text injection methods, so you may need to switch the insert mode for better stability
+- Some computers may have issues with crashing or unexpected shutdowns
 
 ## Getting Started
 
